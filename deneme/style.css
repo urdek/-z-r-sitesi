@@ -1,0 +1,158 @@
+:root {
+    --primary-color: #ff6f91; /* Sıcak pembe */
+    --secondary-color: #ff99c8; /* Açık pembe */
+    --text-color: #333;
+    --bg-color: #fce7f4; /* Çok açık pembe arka plan */
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    margin: 0;
+    text-align: center;
+}
+
+.apology-container {
+    background-color: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    width: 90%;
+}
+
+h1 {
+    color: var(--primary-color);
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+p {
+    color: var(--text-color);
+    margin-bottom: 20px;
+}
+
+.video-section {
+    margin: 30px 0;
+}
+
+/* Video çerçevesini ortalamak ve boyutlandırmak için */
+.video-section iframe {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.question-area h2 {
+    color: var(--primary-color);
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+.buttons-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* Butonlar arasındaki boşluk */
+    position: relative; /* Hayır butonunun hareket etmesi için */
+}
+
+/* Tüm Butonların Temel Stili */
+button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1.2em;
+    font-weight: bold;
+    transition: all 0.3s ease; /* Yumuşak geçişler */
+}
+
+/* EVET Butonu Stili */
+.main-button {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 10px rgba(255, 111, 145, 0.4);
+    min-width: 150px;
+     
+    min-height: 50px;
+
+
+    
+}
+
+ 
+
+
+
+
+/* HAYIR Butonu Stili */
+.secondary-button {
+    background-color: #ccc;
+    color: var(--text-color);
+    /* **ESKİ** ANIMASYON AYARLARINI KALDIRIYORUZ */
+    /* position: absolute;  <-- BUNU SİLİYORUZ */
+    /* top: 0; */
+    /* left: 50%; */
+    /* transform: translateX(calc(-50% + 100px)); */
+    /* z-index: 10; */
+
+    /* Yan yana durması için eklenen min genişlik */
+    min-width: 150px;
+}
+
+/* HAYIR butonunun kaçma halindeki stilini tanımlıyoruz */
+.secondary-button.fleeing {
+    position: absolute; /* Kaçarken mutlak konum kullan */
+    transition: transform 0.5s ease-out, opacity 0.5s;
+    min-width: auto;
+    padding: 10px 20px; /* Kaçarken biraz küçülme efekti */
+}
+
+/* Buttons Container düzenlemesi - yan yana durmayı garanti eder */
+.buttons-container {
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Dikeyde hizalama */
+    gap: 20px;
+    position: relative; /* Kaçan buton için referans noktası */
+    min-height: 80px; /* Butonların kapladığı alana sabit yükseklik veriyoruz */
+}
+
+/* Resmin Kendisinin Stili */
+.apology-image {
+    /* Resmin alabileceği maksimum genişliği buraya ayarlayın. */
+    /* Örn: Konteynerin %60'ı kadar olsun */
+    max-width: 60%; 
+    
+    /* VEYA sabit bir piksel değeri verin */
+    /* max-width: 300px; */ 
+
+    height: auto; /* Oranını korur (Bu satır çok önemli!) */
+    border-radius: 15px; 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); 
+    border: 3px solid var(--secondary-color); 
+}
+
+/* Resim Konteyneri (Ortalamak için) */
+.image-container {
+    text-align: center; 
+    margin: 20px auto; /* Ortalamak için bu şekilde güncelleyin */
+}
+
+/* Final video oynatıcının kendisi */
+.final-video-wrapper {
+    margin: 30px auto;
+    max-width: 560px; /* Videonun maksimum genişliğini ayarlar */
+    width: 100%;
+}
+
+.final-video {
+    width: 100%; /* İçinde bulunduğu kutunun tamamını kapla */
+    height: auto;
+    border-radius: 10px;
+}
